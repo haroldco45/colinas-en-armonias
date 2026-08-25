@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colinas en Armonía | PWA</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- PWA Settings -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Web Manifest Inline -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Colinas en Armonía","short_name":"ColinasPWA","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/619/619153.png","sizes":"512x512","type":"image/png"}]}' />
+
+  <style>
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans pb-20">
+
+  <!-- Header -->
+  <header class="bg-slate-800 border-b border-slate-700 px-4 py-3 sticky top-0 z-50 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <i data-lucide="shield-check" class="text-emerald-400 w-6 h-6"></i>
+      <div>
+        <h1 class="text-base font-bold leading-tight">Colinas del Portal</h1>
+        <p class="text-[11px] text-slate-400">Convivencia Ciudadana & Civismo</p>
+      </div>
+    </div>
+    <span class="bg-emerald-950 text-emerald-300 text-xs px-2.5 py-1 rounded-full border border-emerald-700/50">Cultura Activa</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-4 max-w-lg mx-auto w-full">
+
+    <!-- Tab 1: Decálogo / Principios -->
+    <section id="tab-decalogo" class="tab-content active space-y-4">
+      <div class="bg-gradient-to-r from-emerald-900/40 to-slate-800 border border-emerald-700/30 p-4 rounded-xl">
+        <h2 class="text-lg font-bold text-emerald-300 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5"></i> Filosofía de Convivencia
+        </h2>
+        <p class="text-xs text-slate-300 mt-1">
+          Inspirados en la disciplina japonesa, transformamos nuestro barrio cuidando el espacio común como nuestro propio hogar.
+        </p>
+      </div>
+
+      <!-- Cards de Pilares -->
+      <div class="space-y-3">
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/70 flex gap-3">
+          <div class="p-2 bg-slate-700 rounded-lg h-fit text-emerald-400">
+            <i data-lucide="volume-x" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">1. Cero Molestias (Meiwaku)</h3>
+            <p class="text-xs text-slate-400 mt-1">Moderar el volumen de música, herramientas y vehículos. El descanso y la tranquilidad del vecino son sagrados.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/70 flex gap-3">
+          <div class="p-2 bg-slate-700 rounded-lg h-fit text-emerald-400">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">2. Limpieza Colectiva (O-soji)</h3>
+            <p class="text-xs text-slate-400 mt-1">Frente de casa limpio, basuras solo en días autorizados y recogida estricta de desechos de mascotas.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/70 flex gap-3">
+          <div class="p-2 bg-slate-700 rounded-lg h-fit text-emerald-400">
+            <i data-lucide="footprints" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">3. Andenes Libres</h3>
+            <p class="text-xs text-slate-400 mt-1">No bloquear el paso peatonal con motos, autos o materiales. El peatón y los niños van primero y seguros.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700/70 flex gap-3">
+          <div class="p-2 bg-slate-700 rounded-lg h-fit text-emerald-400">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">4. Diálogo y Empatía (Omoiyari)</h3>
+            <p class="text-xs text-slate-400 mt-1">Resolver diferencias directamente y con respeto mutuo antes de generar conflictos vecinales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Reporte Comunitario -->
+    <section id="tab-reporte" class="tab-content space-y-4">
+      <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <i data-lucide="file-plus" class="text-emerald-400 w-5 h-5"></i> Registro de Novedad Barrial
+        </h2>
+        <form id="incidentForm" class="space-y-3">
+          <div>
+            <label class="text-xs text-slate-300 font-medium">Tipo de Novedad</label>
+            <select id="incType" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+              <option value="Ruido Excesivo">Ruido Excesivo / Desorden</option>
+              <option value="Manejo de Basuras">Manejo Inadecuado de Residuos</option>
+              <option value="Obstrucción de Vía">Obstrucción de Andén o Vía</option>
+              <option value="Mascotas">Mascotas sin Correa / Desechos</option>
+              <option value="Mantenimiento">Falla de Luminaria / Vía</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 font-medium">Ubicación / Cuadra</label>
+            <input type="text" id="incLocation" required placeholder="Ej: Manzana B, Calle Principal" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 font-medium">Detalle del Compromiso o Caso</label>
+            <textarea id="incDesc" required rows="3" placeholder="Describe brevemente la situación y el acuerdo propuesto..." class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-semibold text-white py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i> Guardar Novedad
+          </button>
+        </form>
+      </div>
+
+      <!-- Lista de Novedades Guardadas -->
+      <div class="space-y-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Historial de Reportes</h3>
+        <div id="incidentList" class="space-y-2">
+          <!-- Dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Compromiso Ciudadano -->
+    <section id="tab-compromiso" class="tab-content space-y-4">
+      <div class="bg-slate-800 border border-slate-700 p-5 rounded-xl text-center">
+        <i data-lucide="award" class="w-12 h-12 text-emerald-400 mx-auto mb-2"></i>
+        <h2 class="text-lg font-bold text-white">Mi Pacto Ciudadano</h2>
+        <p class="text-xs text-slate-400 mt-1">Como habitante de Colinas del Portal me comprometo a respetar a mis vecinos y cuidar los espacios comunes.</p>
+
+        <div class="mt-4 p-3 bg-slate-900 rounded-lg border border-slate-700 text-left space-y-2">
+          <label class="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked class="rounded accent-emerald-500" /> Mantendré el volumen moderado.
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked class="rounded accent-emerald-500" /> Sacaré la basura únicamente en horario.
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-300">
+            <input type="checkbox" checked class="rounded accent-emerald-500" /> Limpiaré el frente de mi vivienda.
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-slate-800/95 backdrop-blur border-t border-slate-700 px-4 py-2 z-50">
+    <div class="max-w-lg mx-auto flex justify-around">
+      <button onclick="switchTab('decalogo')" id="btn-decalogo" class="flex flex-col items-center text-emerald-400">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-1 font-medium">Decálogo</span>
+      </button>
+      <button onclick="switchTab('reporte')" id="btn-reporte" class="flex flex-col items-center text-slate-400">
+        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-1 font-medium">Reportes</span>
+      </button>
+      <button onclick="switchTab('compromiso')" id="btn-compromiso" class="flex flex-col items-center text-slate-400">
+        <i data-lucide="check-circle" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-1 font-medium">Pacto</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Footer Credits -->
+  <footer class="text-center text-[10px] text-slate-500 py-2">
+    Desarrollado con derechos de autor a nombre de Vibras Positivas HM
+  </footer>
+
+  <script>
+    // Lucide Icons Render
+    lucide.createIcons();
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('text-emerald-400');
+        btn.classList.add('text-slate-400');
+      });
+
+      document.getElementById('tab-' + tabId).classList.add('active');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('text-slate-400');
+      activeBtn.classList.add('text-emerald-400');
+    }
+
+    // Local Storage Incident Management
+    const incidentForm = document.getElementById('incidentForm');
+    const incidentList = document.getElementById('incidentList');
+
+    function loadIncidents() {
+      const data = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
+      if (data.length === 0) {
+        incidentList.innerHTML = '<p class="text-xs text-slate-500 italic">No hay novedades registradas.</p>';
+        return;
+      }
+
+      incidentList.innerHTML = data.map((item, idx) => `
+        <div class="bg-slate-800 p-3 rounded-lg border border-slate-700/60 flex justify-between items-start">
+          <div>
+            <span class="text-[10px] bg-slate-700 text-emerald-300 px-2 py-0.5 rounded font-medium">${item.type}</span>
+            <p class="text-xs font-semibold text-white mt-1">${item.location}</p>
+            <p class="text-xs text-slate-400">${item.desc}</p>
+            <span class="text-[9px] text-slate-500">${item.date}</span>
+          </div>
+          <button onclick="deleteIncident(${idx})" class="text-slate-500 hover:text-red-400 text-xs p-1">
+            ✕
+          </button>
+        </div>
+      `).join('');
+    }
+
+    incidentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('incType').value;
+      const location = document.getElementById('incLocation').value;
+      const desc = document.getElementById('incDesc').value;
+      const date = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+      const incidents = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
+      incidents.unshift({ type, location, desc, date });
+      localStorage.setItem('colinas_novedades', JSON.stringify(incidents));
+
+      incidentForm.reset();
+      loadIncidents();
+      lucide.createIcons();
+    });
+
+    function deleteIncident(index) {
+      const incidents = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
+      incidents.splice(index, 1);
+      localStorage.setItem('colinas_novedades', JSON.stringify(incidents));
+      loadIncidents();
+    }
+
+    loadIncidents();
+
+    // Service Worker Registration for Offline / PWA
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+        self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+    }
+  </script>
+</body>
+</html>
