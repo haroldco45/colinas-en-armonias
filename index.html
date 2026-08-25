@@ -136,6 +136,30 @@
     .btn-em{background:var(--em600);color:#fff;margin-top:16px;}
     .btn-em:hover{background:var(--em500);}
 
+    /* Evidencia */
+    .evidence{margin-top:4px;}
+    .btn-file{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--s700);color:var(--em300);
+      border:1px dashed var(--em600);
+      border-radius:9px;padding:11px 14px;
+      font-size:13px;font-weight:600;cursor:pointer;
+      width:100%;justify-content:center;
+    }
+    .btn-file:hover{background:var(--s600);}
+    .ev-preview{margin-top:10px;}
+    .ev-preview img,.ev-preview video{
+      width:100%;max-height:220px;object-fit:cover;
+      border-radius:9px;border:1px solid var(--s700);
+    }
+    .ev-preview .ev-info{
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--s900);border:1px solid var(--s700);
+      border-radius:9px;padding:9px 12px;margin-top:8px;
+      font-size:12px;color:var(--s300);
+    }
+    .ev-preview .ev-remove{background:none;border:none;color:var(--red);cursor:pointer;font-size:13px;font-weight:600;}
+
     /* Resultado copiar */
     .result{
       display:none;
@@ -157,6 +181,8 @@
     .btn-copy{background:var(--em600);color:#fff;padding:14px;font-size:14px;}
     .btn-copy:hover{background:var(--em500);}
     .btn-copy.done{background:var(--em500);}
+    .btn-share{background:#2563eb;color:#fff;padding:14px;font-size:14px;margin-bottom:10px;}
+    .btn-share:hover{background:#1d4ed8;}
     .steps{
       margin-top:12px;
       background:rgba(15,23,42,.6);
@@ -306,14 +332,22 @@
           <label>Detalle del Caso</label>
           <textarea id="incDesc" required placeholder="Describe brevemente la situación..."></textarea>
 
+          <label>Evidencia <span class="opt">(opcional: foto o video corto)</span></label>
+          <div class="evidence">
+            <label for="incFile" class="btn-file">📷 Adjuntar foto o video</label>
+            <input type="file" id="incFile" accept="image/*,video/*" hidden />
+            <div id="evPreview" class="ev-preview"></div>
+          </div>
+
           <button type="submit" class="btn btn-em">📨 Preparar reporte para el grupo</button>
         </form>
 
         <div class="result" id="reportResult">
           <h3>✅ Reporte listo</h3>
           <div class="preview" id="reportPreview"></div>
-          <button class="btn btn-copy" id="btnCopy" onclick="copiarReporte()">📋 Copiar para pegar en el grupo</button>
-          <div class="steps">
+          <button class="btn btn-share" id="btnShare" onclick="compartirReporte()">📲 Enviar al grupo (con evidencia)</button>
+          <button class="btn btn-copy" id="btnCopy" onclick="copiarReporte()">📋 Copiar solo el texto</button>
+          <div class="steps" id="stepHint">
             <b>Ahora:</b> abre WhatsApp → entra al grupo <em>Colinas del Portal</em> → mantén presionado y pega → envía. ✅
           </div>
         </div>
@@ -371,6 +405,35 @@
     const incidentForm = document.getElementById('incidentForm');
     const incidentList = document.getElementById('incidentList');
     let mensajeReporte = '';
+    let selectedFile = null;
+    let fileParaCompartir = null;
+
+    // Manejo de evidencia (foto/video)
+    const fileInput = document.getElementById('incFile');
+    const evPreview = document.getElementById('evPreview');
+
+    fileInput.addEventListener('change', ()=>{
+      const f = fileInput.files[0];
+      if(!f){ selectedFile=null; evPreview.innerHTML=''; return; }
+
+      // Aviso si el video es muy pesado (WhatsApp y compartir fallan con archivos enormes)
+      const mb = (f.size/1024/1024);
+      if(mb > 16){
+        alert('El archivo pesa ' + mb.toFixed(0) + ' MB. Para que se envíe bien por WhatsApp, usa un video más corto (menos de 16 MB).');
+      }
+
+      selectedFile = f;
+      const url = URL.createObjectURL(f);
+      const esVideo = f.type.startsWith('video');
+      evPreview.innerHTML = `
+        ${esVideo
+          ? `<video src="${url}" controls></video>`
+          : `<img src="${url}" alt="evidencia" />`}
+        <div class="ev-info">
+          <span>📎 ${esVideo ? 'Video' : 'Foto'} adjunto (${mb.toFixed(1)} MB)</span>
+          <button type="button" class="ev-remove" onclick="quitarEvidencia()">Quitar</button>
+        </div>`;
+    });
 
     function loadIncidents(){
       const data = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
@@ -382,7 +445,7 @@
         <div class="hist-item">
           <div>
             <span class="tag">${it.type}</span>
-            <p class="loc">${it.location}</p>
+            <p class="loc">${it.location}${it.evidencia ? ' <span style="color:var(--em400)">📎</span>' : ''}</p>
             <p class="dsc">${it.desc}</p>
             <span class="dt">${it.date}</span>
           </div>
@@ -398,9 +461,10 @@
       const time = document.getElementById('incTime').value.trim();
       const desc = document.getElementById('incDesc').value.trim();
       const date = new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+      const tieneEvidencia = !!selectedFile;
 
       const incidents = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
-      incidents.unshift({type,location,desc,date});
+      incidents.unshift({type,location,desc,date,evidencia:tieneEvidencia});
       localStorage.setItem('colinas_novedades', JSON.stringify(incidents));
 
       mensajeReporte =
@@ -413,17 +477,56 @@ Tipo: ${type}
 
 📝 Detalle:
 ${desc}
-
+${tieneEvidencia ? '\n📎 Adjunto foto/video de evidencia' : ''}
 📅 ${date}
 ━━━━━━━━━━━━━━━
 💚 Siente que sientas lo que pasa en tu barrio`;
 
       document.getElementById('reportPreview').textContent = mensajeReporte;
       document.getElementById('reportResult').classList.add('show');
+
+      // Guardar el archivo para compartir ANTES de limpiar el formulario
+      fileParaCompartir = selectedFile;
+
+      // Configurar botones según el dispositivo y si hay evidencia
+      const btnShare = document.getElementById('btnShare');
+      const stepHint = document.getElementById('stepHint');
+      const puedeCompartirArchivo = fileParaCompartir && navigator.canShare && navigator.canShare({files:[fileParaCompartir]});
+      const puedeCompartir = !!navigator.share;
+
+      if(puedeCompartir && (puedeCompartirArchivo || !fileParaCompartir)){
+        // Móvil con soporte de compartir
+        btnShare.style.display = 'flex';
+        btnShare.textContent = fileParaCompartir ? '📲 Enviar al grupo (con evidencia)' : '📲 Enviar al grupo';
+        stepHint.innerHTML = fileParaCompartir
+          ? '<b>Recomendado:</b> toca "Enviar al grupo" → elige WhatsApp → grupo <em>Colinas del Portal</em>. El texto y la evidencia se envían juntos. ✅'
+          : '<b>Recomendado:</b> toca "Enviar al grupo" → elige WhatsApp → grupo <em>Colinas del Portal</em>. ✅';
+      } else {
+        // Computador o sin soporte de compartir archivo
+        btnShare.style.display = 'none';
+        stepHint.innerHTML = fileParaCompartir
+          ? '<b>Ahora:</b> 1) toca "Copiar solo el texto". 2) En WhatsApp, pega el texto en el grupo <em>Colinas del Portal</em> y adjunta la foto/video con el clip 📎. ✅'
+          : '<b>Ahora:</b> abre WhatsApp → grupo <em>Colinas del Portal</em> → pega el texto → envía. ✅';
+      }
+
       incidentForm.reset();
+      quitarEvidencia();
       loadIncidents();
       document.getElementById('reportResult').scrollIntoView({behavior:'smooth',block:'nearest'});
     });
+
+    async function compartirReporte(){
+      const data = { title: 'Reporte Colinas del Portal', text: mensajeReporte };
+      if(fileParaCompartir && navigator.canShare && navigator.canShare({files:[fileParaCompartir]})){
+        data.files = [fileParaCompartir];
+      }
+      if(navigator.share){
+        try{ await navigator.share(data); }
+        catch(err){ /* el usuario canceló, no hacer nada */ }
+      } else {
+        copiarReporte();
+      }
+    }
 
     function copiarReporte(){
       const btn = document.getElementById('btnCopy');
