@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colinas en Armonía | PWA</title>
-  
+  <meta name="description" content="Convivencia, civismo y seguridad para el barrio Colinas del Portal - Caucasia, Antioquia" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Colinas del Portal | Convivencia y Seguridad" />
+  <meta property="og:description" content="App vecinal para reportar novedades y cuidar entre todos nuestro barrio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://haroldco45.github.io/colinas-armonia" />
+  <meta property="og:image" content="https://haroldco45.github.io/colinas-armonia/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Colinas del Portal" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -98,19 +110,28 @@
     <!-- Tab 2: Reporte Comunitario -->
     <section id="tab-reporte" class="tab-content space-y-4">
       <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
-        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+        <h2 class="text-base font-bold text-white mb-1 flex items-center gap-2">
           <i data-lucide="file-plus" class="text-emerald-400 w-5 h-5"></i> Registro de Novedad Barrial
         </h2>
+        <p class="text-[11px] text-slate-400 mb-3">Llena los datos, genera el mensaje y cópialo para pegarlo en el grupo de WhatsApp del barrio.</p>
         <form id="incidentForm" class="space-y-3">
           <div>
             <label class="text-xs text-slate-300 font-medium">Tipo de Novedad</label>
             <select id="incType" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
-              <option value="Ruido Excesivo">Ruido Excesivo / Desorden</option>
-              <option value="Manejo de Basuras">Manejo Inadecuado de Residuos</option>
-              <option value="Obstrucción de Vía">Obstrucción de Andén o Vía</option>
-              <option value="Mascotas">Mascotas sin Correa / Desechos</option>
-              <option value="Mantenimiento">Falla de Luminaria / Vía</option>
+              <option value="Ruido Excesivo">🔊 Ruido Excesivo / Desorden</option>
+              <option value="Manejo de Basuras">🗑️ Manejo Inadecuado de Residuos</option>
+              <option value="Obstrucción de Vía">🚧 Obstrucción de Andén o Vía</option>
+              <option value="Mascotas">🐕 Mascotas sin Correa / Desechos</option>
+              <option value="Persona Sospechosa">👀 Persona / Actividad Sospechosa</option>
+              <option value="Sustancias">🚫 Consumo de Sustancias</option>
+              <option value="Hurto">🏚️ Hurto / Robo</option>
+              <option value="Mantenimiento">💡 Falla de Luminaria / Vía</option>
             </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 font-medium">Tu nombre <span class="text-slate-500">(opcional, puedes reportar anónimo)</span></label>
+            <input type="text" id="incName" placeholder="Tu nombre" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
           </div>
 
           <div>
@@ -119,14 +140,33 @@
           </div>
 
           <div>
-            <label class="text-xs text-slate-300 font-medium">Detalle del Compromiso o Caso</label>
-            <textarea id="incDesc" required rows="3" placeholder="Describe brevemente la situación y el acuerdo propuesto..." class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
+            <label class="text-xs text-slate-300 font-medium">¿Cuándo ocurre? <span class="text-slate-500">(opcional)</span></label>
+            <input type="text" id="incTime" placeholder="Ej: Todas las noches después de las 10 PM" class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-300 font-medium">Detalle del Caso</label>
+            <textarea id="incDesc" required rows="3" placeholder="Describe brevemente la situación..." class="w-full mt-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
           </div>
 
           <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-semibold text-white py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
-            <i data-lucide="save" class="w-4 h-4"></i> Guardar Novedad
+            <i data-lucide="send" class="w-4 h-4"></i> Preparar reporte para el grupo
           </button>
         </form>
+
+        <!-- Resultado: mensaje listo para copiar -->
+        <div id="reportResult" class="hidden mt-4 bg-emerald-950/40 border border-emerald-600/50 rounded-xl p-4">
+          <h3 class="text-sm font-bold text-emerald-300 flex items-center gap-2 mb-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i> Reporte listo
+          </h3>
+          <pre id="reportPreview" class="bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-slate-200 whitespace-pre-wrap font-sans max-h-52 overflow-y-auto mb-3"></pre>
+          <button onclick="copiarReporte()" id="btnCopy" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold text-white py-3 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copiar para pegar en el grupo
+          </button>
+          <div class="mt-3 bg-slate-900/60 border-l-2 border-emerald-500 rounded px-3 py-2 text-[11px] text-slate-300 leading-relaxed">
+            <strong class="text-emerald-300">Ahora:</strong> abre WhatsApp → entra al grupo <em>Colinas del Portal</em> → mantén presionado y pega → envía. ✅
+          </div>
+        </div>
       </div>
 
       <!-- Lista de Novedades Guardadas -->
@@ -180,8 +220,8 @@
   </nav>
 
   <!-- Footer Credits -->
-  <footer class="text-center text-[10px] text-slate-500 py-2">
-    Desarrollado con derechos de autor a nombre de Vibras Positivas HM
+  <footer class="text-center text-[10px] text-slate-500 py-2 mb-16">
+    Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados
   </footer>
 
   <script>
@@ -228,21 +268,80 @@
       `).join('');
     }
 
+    let mensajeReporte = '';
+
     incidentForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const type = document.getElementById('incType').value;
-      const location = document.getElementById('incLocation').value;
-      const desc = document.getElementById('incDesc').value;
+      const name = document.getElementById('incName').value.trim() || 'Anónimo';
+      const location = document.getElementById('incLocation').value.trim();
+      const time = document.getElementById('incTime').value.trim();
+      const desc = document.getElementById('incDesc').value.trim();
       const date = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 
+      // Guardar en historial local
       const incidents = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
       incidents.unshift({ type, location, desc, date });
       localStorage.setItem('colinas_novedades', JSON.stringify(incidents));
 
+      // Armar mensaje para pegar en el grupo
+      mensajeReporte =
+`🚨 REPORTE COLINAS DEL PORTAL 🚨
+
+Tipo: ${type}
+📍 Lugar: ${location}
+⏰ Cuándo: ${time || 'No especificado'}
+👤 Reporta: ${name}
+
+📝 Detalle:
+${desc}
+
+📅 ${date}
+━━━━━━━━━━━━━━━
+💚 Siente que sientas lo que pasa en tu barrio`;
+
+      document.getElementById('reportPreview').textContent = mensajeReporte;
+      document.getElementById('reportResult').classList.remove('hidden');
+
       incidentForm.reset();
       loadIncidents();
       lucide.createIcons();
+
+      document.getElementById('reportResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+
+    // Copiar el reporte al portapapeles
+    function copiarReporte() {
+      const btn = document.getElementById('btnCopy');
+      const ok = () => {
+        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> ¡Copiado! Pégalo en el grupo';
+        btn.classList.add('bg-emerald-500');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = '<i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copiar para pegar en el grupo';
+          btn.classList.remove('bg-emerald-500');
+          lucide.createIcons();
+        }, 4000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mensajeReporte).then(ok).catch(fallback);
+      } else {
+        fallback();
+      }
+
+      function fallback() {
+        const ta = document.createElement('textarea');
+        ta.value = mensajeReporte;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); ok(); }
+        catch (err) { alert('Copia el mensaje manualmente desde el recuadro.'); }
+        document.body.removeChild(ta);
+      }
+    }
 
     function deleteIncident(index) {
       const incidents = JSON.parse(localStorage.getItem('colinas_novedades') || '[]');
